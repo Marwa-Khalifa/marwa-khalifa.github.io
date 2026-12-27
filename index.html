@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ System — Program Quality &amp; Content</title>
+<meta name="description" content="سيستم تشغيل Program Quality وتطوير المحتوى: المهام، الفلو، الأدوات، والـ KRs في مكان واحد.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8h-7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='23' cy='22' r='2.5' fill='%2360a5fa'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo">PQ</div>
+      <div><div class="brand-t">PQ System</div><div class="brand-s">Program Quality + Content</div></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="top-actions">
+        <button class="btn ghost sm" id="quickAddBtn">+ إضافة سريعة</button>
+        <button class="btn ghost sm" id="backupBtn" title="تصدير Backup">⇩ Backup</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="drawer" id="drawer" hidden></div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<noscript>السيستم محتاج JavaScript يشتغل.</noscript>
+<script src="framework.js"></script>
+<script src="library.js"></script>
+<script src="help.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
