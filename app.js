@@ -200,7 +200,7 @@ const LEARN_TABS = [['interventions', 'الـ Interventions'], ['prepost', 'Pre/
 const NAV = [
   ['', [['home', '⌂', 'النهارده'], ['foundation', '🧱', 'خطة التأسيس'], ['tasks', '✓', 'المهام'], ['flow', '⇄', 'الفلو'], ['krs', '◎', 'الـ KRs']]],
   ['السجلات', [['m/sessions', MODS.sessions.icon, 'الجلسات'], ['m/observations', MODS.observations.icon, 'الـ Observations'], ['m/checks', MODS.checks.icon, 'الـ Compliance'], ['m/issues', MODS.issues.icon, 'المشاكل والـ Actions'], ['m/recs', MODS.recs.icon, 'التوصيات'], ['m/reviews', MODS.reviews.icon, 'مراجعات المحتوى'], ['m/interventions', MODS.interventions.icon, 'التعلم (Pre/Post)'], ['m/feedback', MODS.feedback.icon, 'الـ Feedback']]],
-  ['الإدارة', [['decisions', '⚖', 'القرارات'], ['m/tools', MODS.tools.icon, 'الأدوات'], ['m/weekly', MODS.weekly.icon, 'المراجعة الأسبوعية'], ['library', '📚', 'المكتبة'], ['settings', '⚙', 'الإعدادات والـ Backup']]],
+  ['الإدارة', [['decisions', '⚖', 'القرارات'], ['m/tools', MODS.tools.icon, 'الأدوات'], ['m/weekly', MODS.weekly.icon, 'المراجعة الأسبوعية'], ['library', '📚', 'المكتبة'], ['brand', '◆', 'الهوية البصرية'], ['settings', '⚙', 'الإعدادات والـ Backup']]],
 ];
 function badgeFor(route) {
   if (route === 'tasks') { const n = FW.tasks.filter(taskOverdue).length; return n ? `<span class="badge bad">${n}</span>` : ''; }
@@ -216,9 +216,9 @@ function renderNav() {
     return `<a class="nav-a ${on ? 'on' : ''}" href="#/${r}"><span class="ic">${ic}</span><span class="lbl">${l}</span>${badgeFor(r)}</a>`;
   }).join('')).join('');
   const u = S.meta.updated ? new Date(S.meta.updated).toLocaleString('ar-EG') : '—';
-  $('#sideFoot').innerHTML = `البيانات على الجهاز ده بس<br>آخر حفظ: ${esc(u)}<br>آخر Backup: ${S.meta.lastBackup ? esc(new Date(S.meta.lastBackup).toLocaleDateString('ar-EG')) : '<b style="color:#fca5a5">لسه</b>'}`;
+  $('#sideFoot').innerHTML = `البيانات على الجهاز ده بس<br>آخر حفظ: ${esc(u)}<br>آخر Backup: ${S.meta.lastBackup ? esc(new Date(S.meta.lastBackup).toLocaleDateString('ar-EG')) : '<b style="color:#FFB000">لسه</b>'}`;
 }
-function setCrumbs(t) { $('#crumbs').textContent = t; document.title = t + ' — PQ System'; }
+function setCrumbs(t) { $('#crumbs').textContent = t; document.title = t + ' — PQ System · Marwa Khalifa'; }
 
 /* ---------------- help ---------------- */
 function helpBox(key) {
@@ -627,6 +627,53 @@ function viewLibrary(params) {
   <div class="prose"><h1>${esc(it[1])}</h1>${content}</div></div>`;
 }
 
+
+/* ---------- brand identity ---------- */
+const BRAND = {
+  core: [['Midnight Navy', '#071B5E', 'اللون الرئيسي — الثقة والاحترافية'], ['Electric Blue', '#0878D1', 'الابتكار والتطور'], ['Vibrant Purple', '#8B27C7', 'الإبداع والتميز'], ['Dynamic Magenta', '#D91C9A', 'الطاقة واللمسة المميزة']],
+  accent: [['Golden Energy', '#FFB000', 'الإنجاز ومؤشرات الجودة المهمة'], ['Fresh Turquoise', '#16B8C4', 'البيانات والمؤشرات الرقمية']],
+  neutral: [['خلفية النظام', '#F7F9FC'], ['البطاقات', '#FFFFFF'], ['النص الأساسي', '#172554'], ['النص الثانوي', '#64748B'], ['الحدود والفواصل', '#DCE3EF']],
+  semantic: [['نجاح', '#0E8A5F'], ['تحذير', '#B45309'], ['خطأ', '#D92D20']],
+  scale: [['Main Dashboard Title', 32, 700, 'brand'], ['Page Heading', 26, 700, 'brand'], ['Section Heading', 20, 600, 'brand'], ['Card Heading', 16, 600, 'brand'], ['Body Text', 14, 400, 'ui'], ['Table Text', 13.5, 400, 'ui'], ['Labels', 12, 500, 'ui'], ['KPI Numbers', 30, 700, 'ui']],
+};
+function viewBrand() {
+  setCrumbs('الهوية البصرية');
+  const sw = ([n, h, d]) => `<div class="sw"><div class="c" style="background:${h};${h === '#FFFFFF' || h === '#F7F9FC' ? 'border-bottom:1px solid var(--line)' : ''}"></div><div class="m"><b>${esc(n)}</b><span class="hex">${h}</span>${d ? `<div class="muted">${esc(d)}</div>` : ''}</div></div>`;
+  const css = `:root {\n  --brand-navy: #071B5E;\n  --brand-blue: #0878D1;\n  --brand-purple: #8B27C7;\n  --brand-magenta: #D91C9A;\n  --brand-gold: #FFB000;\n  --brand-turquoise: #16B8C4;\n\n  --bg-main: #F7F9FC;\n  --bg-card: #FFFFFF;\n  --text-primary: #172554;\n  --text-secondary: #64748B;\n  --border-color: #DCE3EF;\n\n  --font-brand: "Manrope", sans-serif;\n  --font-ui: "Inter", sans-serif;\n  /* Arabic: "Noto Sans Arabic" */\n}`;
+  return `<h1>◆ الهوية البصرية</h1><p class="sub">Vibrant Excellence · Typography System v1.0 · Light Mode — المرجع الثابت لأي ملف أو تقرير أو شاشة جديدة.</p>${helpBox('brand')}
+  <div class="grid g2">
+    <div class="logo-stage" style="background:#fff"><img src="assets/brand-logo.png" alt="Marwa Khalifa — Program Quality & ID Specialist" style="max-height:230px"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="logo-stage" style="background:#fff"><img src="assets/brand-mark.png" alt="MK" style="width:150px"></div>
+      <div class="logo-stage" style="background:var(--brand-navy)"><div style="background:#fff;border-radius:12px;padding:10px 12px"><img src="assets/brand-mark.png" alt="MK" style="width:110px;display:block"></div></div>
+      <div class="card" style="grid-column:1/-1"><h3>استخدام اللوجو</h3><ul style="margin:0;padding-inline-start:18px;color:var(--ink2)"><li>على خلفية فاتحة: اللوجو كامل زي ما هو.</li><li>على خلفية كحلي أو صورة: حطيه على بطاقة بيضا (زي القايمة الجانبية).</li><li>ماتغيريش ألوانه، وماتمطيهوش، وسيبي مساحة فاضية حواليه قد ارتفاع حرف الـ M على الأقل.</li></ul></div>
+    </div>
+  </div>
+  <h2>الألوان الأساسية</h2><div class="grid g4">${BRAND.core.map(sw).join('')}</div>
+  <h2>الألوان المساعدة (Accent)</h2><div class="grid g4">${BRAND.accent.map(sw).join('')}</div>
+  <h2>الألوان المحايدة للواجهة</h2><div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">${BRAND.neutral.map(sw).join('')}</div>
+  <h2>ألوان الحالات (مستقلة عن الهوية)</h2><div class="grid g4">${BRAND.semantic.map(sw).join('')}</div>
+  <h2>توزيع الألوان</h2>
+  <div class="card"><div class="dist"><i style="width:60%;background:#F7F9FC;border-right:1px solid var(--line)"></i><i style="width:20%;background:#071B5E"></i><i style="width:10%;background:#0878D1"></i><i style="width:3.5%;background:#8B27C7"></i><i style="width:2.5%;background:#D91C9A"></i><i style="width:2%;background:#FFB000"></i><i style="width:2%;background:#16B8C4"></i></div>
+  <div class="row small muted" style="margin-top:8px;gap:18px"><span>60% Neutral</span><span>20% Navy</span><span>10% Blue</span><span>10% Accents</span></div>
+  <table class="tbl" style="margin-top:12px"><tbody>
+  <tr><td>الأزرار الرئيسية</td><td><span class="btn sm">Electric Blue</span> → Navy عند المرور</td></tr>
+  <tr><td>مؤشرات الإنجاز</td><td><div class="bar" style="width:220px"><i style="width:72%"></i></div> Turquoise · <span class="dot-brand"></span> Golden Energy للتمييز</td></tr>
+  <tr><td>العناصر المميزة</td><td><span class="pill" style="background:var(--feature-soft);color:var(--feature)">KR 1.1</span> Purple · Magenta في الـ gradient بس</td></tr>
+  <tr><td>الجداول والتقارير</td><td>خلفيات محايدة + عناوين Navy</td></tr>
+  <tr><td>نجاح / تحذير / خطأ</td><td><span class="pill good">Done</span> <span class="pill warn">Pending</span> <span class="pill bad">Overdue</span></td></tr>
+  </tbody></table></div>
+  <h2>الخطوط</h2>
+  <div class="grid g3">
+    <div class="card"><div class="small muted">Brand Font</div><div style="font-family:var(--font-brand);font-weight:800;font-size:40px;line-height:1.1;color:var(--brand-navy)">Aa</div><b style="font-family:var(--font-brand)">Manrope</b><div class="small muted">الاسم والعناوين · 600 / 700 / 800</div></div>
+    <div class="card"><div class="small muted">UI Font</div><div style="font-family:'Inter';font-weight:700;font-size:40px;line-height:1.1;color:var(--brand-blue)">Aa</div><b style="font-family:'Inter'">Inter</b><div class="small muted">الواجهة والبيانات والأرقام · 400 / 500 / 600 / 700</div></div>
+    <div class="card"><div class="small muted">Arabic</div><div style="font-family:'Noto Sans Arabic';font-weight:700;font-size:40px;line-height:1.1;color:var(--brand-purple)">عـ</div><b>Noto Sans Arabic</b><div class="small muted">كل النص العربي في السيستم</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">${BRAND.scale.map(([n, px, w, f]) => `<div class="type-row"><div class="small muted ltr">${n} · ${px}px / ${w}</div><div style="font-family:var(--font-${f});font-size:${px}px;font-weight:${w};line-height:1.3;${n === 'KPI Numbers' ? 'font-variant-numeric:tabular-nums;color:var(--brand-navy)' : ''}">${n === 'KPI Numbers' ? '86.4%' : n === 'Body Text' || n === 'Table Text' ? 'جودة البرنامج — Program Quality' : n === 'Labels' ? 'COMPLETION RATE · نسبة الإنجاز' : n === 'Main Dashboard Title' ? 'Quality Dashboard' : n}</div></div>`).join('')}</div>
+  <h2>للمطور (CSS Tokens)</h2><pre class="msg ltr" style="display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(css)}</pre>
+  <div class="row"><button class="btn sm" data-copy-brand>نسخ الـ Tokens</button><a class="btn ghost sm" href="assets/brand-logo.png" download>تحميل اللوجو PNG</a><a class="btn ghost sm" href="assets/brand-icon-512.png" download>تحميل الأيقونة</a></div>`;
+}
+
 /* ---------- settings ---------- */
 function viewSettings() {
   setCrumbs('الإعدادات والـ Backup'); const r = S.round;
@@ -643,7 +690,7 @@ function viewSettings() {
     <p>البيانات على المتصفح ده بس (${size} KB). اعملي Backup كل أسبوع واحفظيه في الدرايف. <b>ماترفعيش ملف الـ Backup على GitHub</b> — فيه بيانات خاصة.</p>
     <div class="row"><button class="btn" id="exportBtn">⇩ تصدير Backup (JSON)</button><label class="btn ghost" style="cursor:pointer">⇧ استيراد Backup<input type="file" id="importFile" accept=".json,application/json" hidden></label><button class="btn plain" id="csvAll">CSV لكل السجلات</button></div>
     <div class="small muted" style="margin-top:8px">الاستيراد بيستبدل كل البيانات الحالية على المتصفح ده بالملف.</div></div>
-  <div class="card" style="margin-top:14px"><h3>الشكل</h3><div class="row"><button class="btn plain sm" data-theme="">تلقائي</button><button class="btn plain sm" data-theme="light">فاتح</button><button class="btn plain sm" data-theme="dark">غامق</button></div></div>
+  <div class="card" style="margin-top:14px"><h3>الشكل</h3><div class="row"><button class="btn plain sm" data-theme="">فاتح (المعتمد)</button><button class="btn plain sm" data-theme="dark">غامق</button></div></div>
   <div class="card" style="margin-top:14px"><h3>منطقة خطر</h3><p class="small">مسح كل البيانات من المتصفح ده (الإطار والمهام بيفضلوا).</p><button class="btn danger" id="resetBtn">امسحي كل البيانات</button></div>
   <p class="small muted" style="margin-top:14px">PQ System — framework v${esc(FW.version)} (${esc(FW.builtOn)}). المصدر الرسمي: Program Quality — Detailed OKRs.</p>`;
 }
@@ -710,6 +757,7 @@ function route() {
   else if (path === 'decisions') html = viewDecisions();
   else if (path === 'library') html = viewLibrary(params);
   else if (path === 'settings') html = viewSettings();
+  else if (path === 'brand') html = viewBrand();
   else html = viewHome();
   v.innerHTML = html; renderNav(); $('#side').classList.remove('open');
   if (params.task) openTask(params.task);
@@ -728,6 +776,7 @@ document.addEventListener('click', e => {
   const csv = t.closest('[data-csv]'); if (csv) { toCSV(csv.dataset.csv); return; }
   const msg = t.closest('[data-msg]'); if (msg) { const m = FW.messages.find(x => x.id === msg.dataset.msg); openText(m.title, m.text); return; }
   const cp = t.closest('[data-copy]'); if (cp) { copy(cp.dataset.copy); return; }
+  if (t.closest('[data-copy-brand]')) { const pre = document.querySelector('pre.msg.ltr'); if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(() => toast('اتنسخ')).catch(() => {}); return; }
   const th = t.closest('[data-theme]'); if (th) { const v = th.dataset.theme; try { v ? localStorage.setItem('pq.theme', v) : localStorage.removeItem('pq.theme'); } catch (_) {} applyTheme(); return; }
   if (t.id === 'genWeekly') openText('Weekly Update', weekText());
   if (t.id === 'genStatus') openText('Status update', statusText());
