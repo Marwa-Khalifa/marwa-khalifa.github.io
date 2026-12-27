@@ -12,5 +12,5 @@
 
 ## الهوية البصرية
 - Vibrant Excellence: Navy #071B5E · Blue #0878D1 · Purple #8B27C7 · Magenta #D91C9A · Gold #FFB000 · Turquoise #16B8C4.
-- الخطوط محفوظة جوه الموقع (assets/fonts): Manrope (العناوين) · Inter (الواجهة والأرقام) · Noto Sans Arabic (العربي). كلها برخصة SIL Open Font License 1.1.
+- الخطوط محفوظة جوه الموقع (ملفات woff2): Manrope (العناوين) · Inter (الواجهة والأرقام) · Noto Sans Arabic (العربي). كلها برخصة SIL Open Font License 1.1.
 - صفحة «الهوية البصرية» جوه السيستم فيها اللوجو والألوان والخطوط والـ CSS tokens.

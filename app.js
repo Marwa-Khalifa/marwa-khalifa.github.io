@@ -87,6 +87,15 @@ function nextId(prefix, arr, round = true) {
   let mx = 0; for (const r of arr) { const m = String(r.id || '').match(re); if (m) mx = Math.max(mx, +m[1]); }
   return `${prefix}-${code}${String(mx + 1).padStart(prefix === 'INT' ? 2 : 3, '0')}`;
 }
+function nextIdFor(prefix, arr, code) {
+  const re = new RegExp('^' + prefix + '-' + code.replace(/[^A-Za-z0-9]/g, '') + '-(\\d+)$');
+  let mx = 0; for (const r of arr) { const m = String(r.id || '').match(re); if (m) mx = Math.max(mx, +m[1]); }
+  return `${prefix}-${code.replace(/[^A-Za-z0-9]/g, '')}-${String(mx + 1).padStart(3, '0')}`;
+}
+const ORDINALS = ['الأولى', 'التانية', 'التالتة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'التامنة', 'التاسعة', 'العاشرة'];
+function uniq(a) { return [...new Set(a.filter(x => x !== undefined && x !== null && String(x).trim() !== '').map(String))]; }
+function roundOpts() { return uniq([S.round.code, ...Array.from({ length: 12 }, (_, i) => 'R' + (i + 1)), ...S.observations.map(o => o.round)]).sort((a, b) => (parseInt(a.slice(1)) || 0) - (parseInt(b.slice(1)) || 0)).map(v => [v, '']); }
+function sessionOpts() { return [...ORDINALS.map(o => ['الجلسة ' + o, '']), ...S.sessions.map(x => [x.id, x.topic || '']), ...uniq(S.observations.map(o => o.sesId)).filter(v => !v.startsWith('الجلسة ') && !S.sessions.some(x => x.id === v)).map(v => [v, ''])]; }
 function obsScore(o) { const sc = (o.scores || []).map(num); if (sc.length < 8 || sc.some(v => v === null)) return null; return sc.reduce((a, b) => a + b, 0) / 8 / 5; }
 function sessionObserved(s) { return S.observations.some(o => o.sesId === s.id); }
 function issueActionDefined(i) { return !!(i.action && i.owner && i.deadline); }
@@ -157,7 +166,7 @@ const MODS = {
     fields: [F('id', 'SES ID', 'id'), F('type', 'النوع', 'select', { o: 'ActivityType', req: 1 }), F('date', 'التاريخ', 'date'), F('topic', 'الموضوع / Module', 'text', { req: 1 }), F('lead', 'Trainer / Mentor'), F('program', 'البرنامج'), F('location', 'المكان / المحافظة'), F('intId', 'INT ID', 'ref', { ref: 'interventions' }), F('status', 'الحالة', 'select', { o: 'SessionStatus' }), F('selected', 'مختارة للـ observation؟', 'select', { o: 'YesNo' }), F('attended', 'عدد الحضور', 'number'), F('notes', 'ملاحظات', 'textarea')],
     cols: [['id', 'ID'], ['date', 'التاريخ'], ['type', 'النوع'], ['topic', 'الموضوع'], ['lead', 'Trainer/Mentor'], ['status', 'الحالة'], ['selected', 'مختارة'], [r => sessionObserved(r) ? '<span class="pill good">اتشافت</span>' : (r.selected === 'Yes' ? '<span class="pill warn">لسه</span>' : '—'), 'Observed']] },
   observations: { title: 'الـ Observations', icon: '👁', prefix: 'OBS', ws: [4], intro: 'نتيجة كل observation (تدريب أو mentoring) على 8 معايير من 1 لـ 5. الدرجة بتطلع لما الـ 8 يتقيموا. الـ feedback للـ trainer لازم خلال 48 ساعة.',
-    fields: [F('id', 'OBS ID', 'id'), F('type', 'النوع', 'select', { o: 'ActivityType', req: 1 }), F('sesId', 'SES ID (الجلسة)', 'ref', { ref: 'sessions', req: 1 }), F('date', 'التاريخ', 'date'), F('topic', 'الموضوع'), F('lead', 'Trainer / Mentor'), F('observer', 'الـ Observer'), F('mode', 'الطريقة', 'select', { o: 'ObsMode' }), F('scores', 'المعايير', 'criteria'), F('strengths', 'نقط القوة', 'textarea'), F('improvements', 'تحسينات أولوية (2–3 بالكتير)', 'textarea'), F('fbStatus', 'حالة الـ feedback', 'select', { o: 'FeedbackStatus' }), F('fbDate', 'تاريخ الـ feedback', 'date'), F('urgent', 'محتاجة تصعيد عاجل؟', 'select', { o: 'YesNo' }), F('evidence', 'لينك الدليل', 'link'), F('issueIds', 'Issue IDs المرتبطة')],
+    fields: [F('round', 'الراوند', 'combo', { opts: roundOpts, req: 1, hint: 'اختاري رقم الراوند — الـ OBS ID بيتظبط لوحده' }), F('id', 'OBS ID', 'id', { hint: 'بيتعمل أوتوماتيك من الراوند' }), F('type', 'النوع', 'select', { o: 'ActivityType', req: 1 }), F('sesId', 'الجلسة', 'combo', { opts: sessionOpts, req: 1, hint: 'اختاري رقم الجلسة أو جلسة متسجلة، أو اكتبي اسم السيشن' }), F('date', 'التاريخ', 'date'), F('topic', 'الموضوع'), F('lead', 'Trainer / Mentor'), F('observer', 'الـ Observer'), F('mode', 'طريقة التنفيذ', 'combo', { o: 'ObsMode', hint: 'لو «أخرى» اكتبي الطريقة' }), F('scores', 'المعايير', 'criteria'), F('strengths', 'نقط القوة', 'textarea'), F('improvements', 'تحسينات أولوية (2–3 بالكتير)', 'textarea'), F('fbStatus', 'حالة الـ feedback', 'select', { o: 'FeedbackStatus' }), F('fbDate', 'تاريخ الـ feedback', 'date'), F('urgent', 'محتاجة تصعيد؟', 'select', { o: 'YesNo' }), F('escalateTo', 'التصعيد لـ', 'combo', { o: 'EscalateTo', hint: 'اختاري أو اكتبي اسم تاني' }), F('evidence', 'لينك الدليل', 'link'), F('issueIds', 'Issue IDs المرتبطة')],
     cols: [['id', 'ID'], ['date', 'التاريخ'], ['type', 'النوع'], ['topic', 'الموضوع'], ['lead', 'Trainer/Mentor'], [r => { const s = obsScore(r); return s === null ? '<span class="muted">ناقص</span>' : `<span class="pill ${s >= .9 ? 'good' : s >= .75 ? 'warn' : 'bad'}">${pct(s, 1)}</span>`; }, 'الدرجة'], [r => r.fbStatus === 'Shared' || r.fbStatus === 'Agreed actions' ? '<span class="pill good">اتقال</span>' : '<span class="pill warn">' + esc(r.fbStatus || 'Not yet') + '</span>', 'Feedback']] },
   checks: { title: 'الـ Compliance', icon: '☑', prefix: 'CHK', ws: [4, 6], intro: 'KR 1.4 — الـ Minimum Standards قبل/أثناء/بعد كل جلسة. Compliance = Yes ÷ (Yes + No). أي No اعمليلها مشكلة.',
     fields: [F('id', 'CHK ID', 'id'), F('sesId', 'SES ID', 'ref', { ref: 'sessions' }), F('date', 'التاريخ', 'date'), F('stage', 'المرحلة', 'select', { o: 'CheckStage' }), F('item', 'البند', 'select', { o: 'MinStandardItem' }), F('result', 'النتيجة', 'select', { o: 'YesNoNA', req: 1 }), F('note', 'ملاحظة / دليل', 'textarea'), F('issueId', 'Issue ID')],
@@ -470,8 +479,14 @@ function complianceSummary() {
 /* ---------- forms ---------- */
 function fieldInput(f, rec, key) {
   const v = rec[f.k] ?? '';
-  const opts = f.o ? L(f.o) : f.list;
+  const opts = (f.o ? L(f.o) : f.list || []).slice();
   if (f.t === 'id') return `<input type="text" name="id" value="${esc(v)}" dir="ltr">`;
+  if (f.t === 'combo') {
+    let list = f.opts ? f.opts() : (opts || []).map(o => [o, '']);
+    if (key && S[key]) list = list.concat(uniq(S[key].map(r => r[f.k])).filter(v => !list.some(([a]) => a === v)).map(v => [v, '']));
+    return `<input type="text" name="${f.k}" value="${esc(v)}" list="dl-c-${f.k}" placeholder="اختاري أو اكتبي…" autocomplete="off"><datalist id="dl-c-${f.k}">${list.map(([a, b]) => `<option value="${esc(a)}">${esc(b)}</option>`).join('')}</datalist>`;
+  }
+  if (f.t === 'select' && v !== '' && !opts.map(String).includes(String(v))) opts.unshift(v);
   if (f.t === 'select') return `<select name="${f.k}"><option value=""></option>${opts.map(o => `<option ${String(v) === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   if (f.t === 'textarea') return `<textarea name="${f.k}">${esc(v)}</textarea>`;
   if (f.t === 'date') return `<input type="date" name="${f.k}" value="${esc(v)}">`;
@@ -481,10 +496,11 @@ function fieldInput(f, rec, key) {
   return `<input type="text" name="${f.k}" value="${esc(v)}">`;
 }
 function criteriaBlock(rec) {
-  const type = rec.type === 'Mentoring' ? 'Mentoring' : 'Training'; const cr = FW.criteria[type]; const sc = rec.scores || [];
+  const type = rec.type === 'Mentoring' ? 'Mentoring' : 'Training'; const cr = FW.criteria[type]; const sc = rec.scores || []; const nt = rec.critNotes || [];
   return `<div class="f full"><label>المعايير (${type}) — 1 ضعيف · 3 مقبول بفجوات · 5 قوي <span class="hint">(اضغطي على اسم المعيار تشوفي الـ rubric)</span></label>
   <div class="grid g2" id="critBox">${cr.map((c, i) => `<div class="crit" data-i="${i}"><div class="n" data-toggle>${esc(c.code)} ${esc(c.name)}</div><div class="scale">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-score="${i}|${n}" class="${+sc[i] === n ? 'on' : ''}">${n}</button>`).join('')}</div>
-  <div class="rub">${c.def ? `<b>التعريف:</b> ${esc(c.def)}<br>` : ''}<b>1:</b> ${esc(c.s1)}<br><b>3:</b> ${esc(c.s3)}<br><b>5:</b> ${esc(c.s5)}</div></div>`).join('')}</div>
+  <div class="rub">${c.def ? `<b>التعريف:</b> ${esc(c.def)}<br>` : ''}<b>1:</b> ${esc(c.s1)}<br><b>3:</b> ${esc(c.s3)}<br><b>5:</b> ${esc(c.s5)}</div>
+  <textarea class="cnote" data-note="${i}" rows="2" placeholder="الدليل أو سبب التقييم (اختياري)" ${sc[i] || nt[i] ? '' : 'hidden'}>${esc(nt[i] || '')}</textarea></div>`).join('')}</div>
   <div id="scoreLive" class="box" style="margin-top:8px"></div></div>`;
 }
 function crBlock(rec) {
@@ -507,8 +523,13 @@ function openForm(key, id, prefill) {
   if (key === 'observations') {
     const upd = () => { const s = obsScore({ scores: rec.scores || [] }); const n = (rec.scores || []).filter(x => num(x) !== null).length; $('#scoreLive').innerHTML = s === null ? `اتقيم ${n} من 8 — الدرجة بتطلع لما الـ 8 يتقيموا.` : `<b>درجة الجلسة: ${pct(s, 1)}</b> (متوسط ${(s * 5).toFixed(2)} من 5) — ${s >= .9 ? 'Meets 90%' : 'أقل من 90%'}`; };
     rec.scores = rec.scores || [];
-    form.addEventListener('click', e => { const b = e.target.closest('[data-score]'); if (b) { const [i, n] = b.dataset.score.split('|'); rec.scores[+i] = +n; $$('[data-score^="' + i + '|"]', form).forEach(x => x.classList.toggle('on', x === b)); upd(); } const t = e.target.closest('[data-toggle]'); if (t) t.parentElement.classList.toggle('open'); });
-    form.querySelector('[name=type]').addEventListener('change', e => { rec.type = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = criteriaBlock(rec); form.querySelector('#critBox').closest('.f').replaceWith(tmp.firstElementChild); upd(); });
+    const syncNotes = () => { rec.critNotes = rec.critNotes || []; for (const t of $$('[data-note]', form)) rec.critNotes[+t.dataset.note] = t.value.trim(); };
+    form.addEventListener('click', e => { const b = e.target.closest('[data-score]'); if (b) { const [i, n] = b.dataset.score.split('|'); rec.scores[+i] = +n; $$('[data-score^="' + i + '|"]', form).forEach(x => x.classList.toggle('on', x === b)); const nb = form.querySelector(`[data-note="${i}"]`); if (nb) nb.hidden = false; upd(); } const t = e.target.closest('[data-toggle]'); if (t) t.parentElement.classList.toggle('open'); });
+    form.addEventListener('input', e => { if (e.target.matches('[data-note]')) syncNotes(); });
+    const idEl = form.querySelector('[name=id]'); let idAuto = !existing;
+    idEl.addEventListener('input', () => { idAuto = false; });
+    form.querySelector('[name=round]').addEventListener('change', e => { if (idAuto && e.target.value.trim()) idEl.value = nextIdFor('OBS', S.observations, e.target.value.trim()); });
+    form.querySelector('[name=type]').addEventListener('change', e => { syncNotes(); rec.type = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = criteriaBlock(rec); form.querySelector('#critBox').closest('.f').replaceWith(tmp.firstElementChild); upd(); });
     form.querySelector('[name=sesId]').addEventListener('change', e => { const s = S.sessions.find(x => x.id === e.target.value); if (s) { for (const [a, b] of [['topic', 'topic'], ['lead', 'lead'], ['date', 'date']]) { const el = form.querySelector(`[name=${a}]`); if (el && !el.value) el.value = s[b] || ''; } const ty = form.querySelector('[name=type]'); if (ty && !ty.value && s.type) { ty.value = s.type; ty.dispatchEvent(new Event('change')); } } });
     upd();
   }
@@ -516,6 +537,7 @@ function openForm(key, id, prefill) {
     const data = Object.assign({}, rec);
     for (const el of $$('[name]', form)) data[el.name] = el.value.trim();
     if (key === 'reviews') { data.crit = {}; for (const el of $$('[data-cr]', form)) if (el.value) data.crit[el.dataset.cr] = el.value; }
+    if (key === 'observations') { data.critNotes = $$('[data-note]', form).map(t => t.value.trim()); if (!data.critNotes.some(Boolean)) delete data.critNotes; }
     for (const f of m.fields) if (f.req && f.t !== 'criteria' && !data[f.k]) { toast('ناقص: ' + f.l); return; }
     if (!data.id) { toast('ناقص الـ ID'); return; }
     if (S[key].some(r => r.id === data.id && r !== existing)) { toast('الـ ID ده موجود قبل كده'); return; }
@@ -532,7 +554,7 @@ function defaults(key) {
   const t = todayISO(), r = S.round;
   return ({
     sessions: { round: r.code, program: r.program, status: 'Planned', type: 'Training' },
-    observations: { date: t, round: r.code, program: r.program, observer: 'Marwa', mode: 'Live', fbStatus: 'Not yet', urgent: 'No', type: 'Training', scores: [] },
+    observations: { date: t, round: r.code, program: r.program, observer: 'Marwa', mode: 'Offline (حضوري)', fbStatus: 'Not yet', urgent: 'No', type: 'Training', scores: [] },
     checks: { date: t, result: '' }, issues: { date: t, status: 'Open', validated: 'Pending', recurring: 'No' },
     recs: { date: t, type: 'Operational', decision: 'Not submitted', submittedTo: 'PDL' }, reviews: { date: t, reviewer: 'Marwa', status: 'Pending review', crit: {} },
     interventions: { applicable: 'Yes' }, feedback: { date: t }, weekly: { week: t }, followups: { date: t }, prepost: {}, participants: { consent: 'Yes' }, tools: { status: 'Designed' },
@@ -642,10 +664,10 @@ function viewBrand() {
   const css = `:root {\n  --athar-red: #A8383A;\n  --athar-red-dark: #7E2629;\n  --athar-tint: #F9F1F1;\n  --athar-line: #E6CFD0;\n  --athar-yellow: #FDE725;\n\n  --bg-main: #FBF8F8;\n  --bg-card: #FFFFFF;\n  --text-primary: #1F1F1F;\n  --text-secondary: #7A7A7A;\n\n  --radius-pill: 30px;   /* الخانات والأزرار والعناوين */\n  --radius-card: 16px;\n\n  --font-brand: "Manrope", sans-serif;\n  --font-ui: "Inter", sans-serif;\n  /* Arabic: "Noto Sans Arabic" */\n}`;
   return `<h1>◆ الهوية البصرية</h1><p class="sub">هوية أثر (زي ورقة «خطتك لحد الجلسة الجاية») · أحمر وأبيض · Light Mode — المرجع الثابت لأي ملف أو تقرير أو شاشة جديدة.</p>${helpBox('brand')}
   <div class="grid g2">
-    <div class="logo-stage" style="background:#fff"><div style="display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;direction:rtl"><img src="assets/athar-logo.png" alt="athar" style="width:38%"><div style="text-align:center;color:var(--athar-red);font-weight:800;font-size:20px;white-space:nowrap">العنوان هنا</div><img src="assets/brand-logo.png" alt="Marwa Khalifa" style="width:36%"></div></div>
+    <div class="logo-stage" style="background:#fff"><div style="display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;direction:rtl"><img src="athar-logo.png" alt="athar" style="width:38%"><div style="text-align:center;color:var(--athar-red);font-weight:800;font-size:20px;white-space:nowrap">العنوان هنا</div><img src="brand-logo.png" alt="Marwa Khalifa" style="width:36%"></div></div>
     <div class="grid" style="grid-template-columns:1fr 1fr">
-      <div class="logo-stage" style="background:#fff"><img src="assets/athar-logo.png" alt="athar" style="width:150px"></div>
-      <div class="logo-stage" style="background:var(--athar-red)"><div style="background:#fff;border-radius:12px;padding:10px 12px"><img src="assets/brand-mark.png" alt="MK" style="width:110px;display:block"></div></div>
+      <div class="logo-stage" style="background:#fff"><img src="athar-logo.png" alt="athar" style="width:150px"></div>
+      <div class="logo-stage" style="background:var(--athar-red)"><div style="background:#fff;border-radius:12px;padding:10px 12px"><img src="brand-mark.png" alt="MK" style="width:110px;display:block"></div></div>
       <div class="card" style="grid-column:1/-1"><h3>استخدام اللوجو</h3><ul style="margin:0;padding-inline-start:18px;color:var(--ink2)"><li>الهيدر: لوجو أثر على اليمين، والعنوان في النص، واللوجو بتاعك على الشمال، وتحتهم خط أحمر رفيع.</li><li>على خلفية حمرا أو صورة: حطي اللوجو على بطاقة بيضا.</li><li>ماتغيريش ألوان اللوجوهات، وماتمطيهاش، وسيبي مساحة فاضية حواليها.</li></ul></div>
     </div>
   </div>
@@ -671,7 +693,7 @@ function viewBrand() {
   </div>
   <div class="card" style="margin-top:14px">${BRAND.scale.map(([n, px, w, f]) => `<div class="type-row"><div class="small muted ltr">${n} · ${px}px / ${w}</div><div style="font-family:var(--font-${f});font-size:${px}px;font-weight:${w};line-height:1.3;${n === 'KPI Numbers' ? 'font-variant-numeric:tabular-nums;color:var(--brand-navy)' : ''}">${n === 'KPI Numbers' ? '86.4%' : n === 'Body Text' || n === 'Table Text' ? 'جودة البرنامج — Program Quality' : n === 'Labels' ? 'COMPLETION RATE · نسبة الإنجاز' : n === 'Main Dashboard Title' ? 'Quality Dashboard' : n}</div></div>`).join('')}</div>
   <h2>للمطور (CSS Tokens)</h2><pre class="msg ltr" style="display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(css)}</pre>
-  <div class="row"><button class="btn sm" data-copy-brand>نسخ الـ Tokens</button><a class="btn ghost sm" href="assets/brand-logo.png" download>تحميل لوجو MK</a><a class="btn ghost sm" href="assets/athar-logo.png" download>تحميل لوجو أثر</a><a class="btn ghost sm" href="assets/brand-icon-512.png" download>تحميل الأيقونة</a></div>`;
+  <div class="row"><button class="btn sm" data-copy-brand>نسخ الـ Tokens</button><a class="btn ghost sm" href="brand-logo.png" download>تحميل لوجو MK</a><a class="btn ghost sm" href="athar-logo.png" download>تحميل لوجو أثر</a><a class="btn ghost sm" href="brand-icon-512.png" download>تحميل الأيقونة</a></div>`;
 }
 
 /* ---------- settings ---------- */
@@ -709,8 +731,8 @@ function importBackup(file) {
 }
 function toCSV(key) {
   const m = MODS[key]; const flds = m.fields.filter(f => !['criteria', 'cr'].includes(f.t)).map(f => f.k);
-  const extra = key === 'observations' ? ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'score'] : key === 'reviews' ? FW.contentCriteria.map(c => c.code) : [];
-  const rows = S[key].map(r => flds.map(k => r[k] ?? '').concat(key === 'observations' ? [...(r.scores || []).slice(0, 8), obsScore(r) ?? ''] : key === 'reviews' ? FW.contentCriteria.map(c => (r.crit || {})[c.code] || '') : []));
+  const extra = key === 'observations' ? ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'score', 'الأدلة'] : key === 'reviews' ? FW.contentCriteria.map(c => c.code) : [];
+  const rows = S[key].map(r => flds.map(k => r[k] ?? '').concat(key === 'observations' ? [...Array.from({ length: 8 }, (_, i) => (r.scores || [])[i] ?? ''), obsScore(r) ?? '', (r.critNotes || []).map((n, i) => n ? `C${i + 1}: ${n}` : '').filter(Boolean).join(' | ')] : key === 'reviews' ? FW.contentCriteria.map(c => (r.crit || {})[c.code] || '') : []));
   const csv = [flds.concat(extra), ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = `PQ_${key}_${todayISO()}.csv`; document.body.appendChild(a); a.click(); a.remove();
 }

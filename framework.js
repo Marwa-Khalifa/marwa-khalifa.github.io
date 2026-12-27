@@ -2725,6 +2725,8 @@ null
 "ActivityType": [
 "Training",
 "Mentoring",
+"Learning Session",
+"Meeting",
 "Event"
 ],
 "SessionStatus": [
@@ -2748,10 +2750,16 @@ null
 "No"
 ],
 "ObsMode": [
-"Live",
-"Recorded",
-"Co-observer",
-"Record review"
+"Offline (حضوري)",
+"Online (أونلاين)",
+"Hybrid (مختلط)",
+"أخرى"
+],
+"EscalateTo": [
+"حليم",
+"بحيري",
+"الـ Delivery team",
+"الـ Mentors"
 ],
 "Score15": [
 1,
