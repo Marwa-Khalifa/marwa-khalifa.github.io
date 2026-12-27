@@ -630,23 +630,23 @@ function viewLibrary(params) {
 
 /* ---------- brand identity ---------- */
 const BRAND = {
-  core: [['Midnight Navy', '#071B5E', 'اللون الرئيسي — الثقة والاحترافية'], ['Electric Blue', '#0878D1', 'الابتكار والتطور'], ['Vibrant Purple', '#8B27C7', 'الإبداع والتميز'], ['Dynamic Magenta', '#D91C9A', 'الطاقة واللمسة المميزة']],
-  accent: [['Golden Energy', '#FFB000', 'الإنجاز ومؤشرات الجودة المهمة'], ['Fresh Turquoise', '#16B8C4', 'البيانات والمؤشرات الرقمية']],
-  neutral: [['خلفية النظام', '#F7F9FC'], ['البطاقات', '#FFFFFF'], ['النص الأساسي', '#172554'], ['النص الثانوي', '#64748B'], ['الحدود والفواصل', '#DCE3EF']],
+  core: [['Athar Red', '#A8383A', 'اللون الرئيسي — العناوين، الأزرار، رؤوس الجداول'], ['Deep Red', '#7E2629', 'الأرقام المهمة والـ hover'], ['White', '#FFFFFF', 'الخلفية الأساسية للورق والبطاقات'], ['Athar Yellow', '#FDE725', 'تمييز بسيط بس (نقطة أثر)']],
+  accent: [['Rose Tint', '#F9F1F1', 'خلفية الصفوف والصناديق والعنصر المختار'], ['Rose Line', '#E6CFD0', 'الحدود والفواصل والخانات']],
+  neutral: [['خلفية السيستم', '#FBF8F8'], ['البطاقات', '#FFFFFF'], ['النص الأساسي', '#1F1F1F'], ['النص الثانوي', '#4A4A4A'], ['الملاحظات', '#7A7A7A']],
   semantic: [['نجاح', '#0E8A5F'], ['تحذير', '#B45309'], ['خطأ', '#D92D20']],
   scale: [['Main Dashboard Title', 32, 700, 'brand'], ['Page Heading', 26, 700, 'brand'], ['Section Heading', 20, 600, 'brand'], ['Card Heading', 16, 600, 'brand'], ['Body Text', 14, 400, 'ui'], ['Table Text', 13.5, 400, 'ui'], ['Labels', 12, 500, 'ui'], ['KPI Numbers', 30, 700, 'ui']],
 };
 function viewBrand() {
   setCrumbs('الهوية البصرية');
-  const sw = ([n, h, d]) => `<div class="sw"><div class="c" style="background:${h};${h === '#FFFFFF' || h === '#F7F9FC' ? 'border-bottom:1px solid var(--line)' : ''}"></div><div class="m"><b>${esc(n)}</b><span class="hex">${h}</span>${d ? `<div class="muted">${esc(d)}</div>` : ''}</div></div>`;
-  const css = `:root {\n  --brand-navy: #071B5E;\n  --brand-blue: #0878D1;\n  --brand-purple: #8B27C7;\n  --brand-magenta: #D91C9A;\n  --brand-gold: #FFB000;\n  --brand-turquoise: #16B8C4;\n\n  --bg-main: #F7F9FC;\n  --bg-card: #FFFFFF;\n  --text-primary: #172554;\n  --text-secondary: #64748B;\n  --border-color: #DCE3EF;\n\n  --font-brand: "Manrope", sans-serif;\n  --font-ui: "Inter", sans-serif;\n  /* Arabic: "Noto Sans Arabic" */\n}`;
-  return `<h1>◆ الهوية البصرية</h1><p class="sub">Vibrant Excellence · Typography System v1.0 · Light Mode — المرجع الثابت لأي ملف أو تقرير أو شاشة جديدة.</p>${helpBox('brand')}
+  const sw = ([n, h, d]) => `<div class="sw"><div class="c" style="background:${h};${['#FFFFFF', '#FBF8F8', '#F9F1F1'].includes(h) ? 'border-bottom:1px solid var(--line)' : ''}"></div><div class="m"><b>${esc(n)}</b><span class="hex">${h}</span>${d ? `<div class="muted">${esc(d)}</div>` : ''}</div></div>`;
+  const css = `:root {\n  --athar-red: #A8383A;\n  --athar-red-dark: #7E2629;\n  --athar-tint: #F9F1F1;\n  --athar-line: #E6CFD0;\n  --athar-yellow: #FDE725;\n\n  --bg-main: #FBF8F8;\n  --bg-card: #FFFFFF;\n  --text-primary: #1F1F1F;\n  --text-secondary: #7A7A7A;\n\n  --radius-pill: 30px;   /* الخانات والأزرار والعناوين */\n  --radius-card: 16px;\n\n  --font-brand: "Manrope", sans-serif;\n  --font-ui: "Inter", sans-serif;\n  /* Arabic: "Noto Sans Arabic" */\n}`;
+  return `<h1>◆ الهوية البصرية</h1><p class="sub">هوية أثر (زي ورقة «خطتك لحد الجلسة الجاية») · أحمر وأبيض · Light Mode — المرجع الثابت لأي ملف أو تقرير أو شاشة جديدة.</p>${helpBox('brand')}
   <div class="grid g2">
-    <div class="logo-stage" style="background:#fff"><img src="assets/brand-logo.png" alt="Marwa Khalifa — Program Quality & ID Specialist" style="max-height:230px"></div>
+    <div class="logo-stage" style="background:#fff"><div style="display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;direction:rtl"><img src="assets/athar-logo.png" alt="athar" style="width:38%"><div style="text-align:center;color:var(--athar-red);font-weight:800;font-size:20px;white-space:nowrap">العنوان هنا</div><img src="assets/brand-logo.png" alt="Marwa Khalifa" style="width:36%"></div></div>
     <div class="grid" style="grid-template-columns:1fr 1fr">
-      <div class="logo-stage" style="background:#fff"><img src="assets/brand-mark.png" alt="MK" style="width:150px"></div>
-      <div class="logo-stage" style="background:var(--brand-navy)"><div style="background:#fff;border-radius:12px;padding:10px 12px"><img src="assets/brand-mark.png" alt="MK" style="width:110px;display:block"></div></div>
-      <div class="card" style="grid-column:1/-1"><h3>استخدام اللوجو</h3><ul style="margin:0;padding-inline-start:18px;color:var(--ink2)"><li>على خلفية فاتحة: اللوجو كامل زي ما هو.</li><li>على خلفية كحلي أو صورة: حطيه على بطاقة بيضا (زي القايمة الجانبية).</li><li>ماتغيريش ألوانه، وماتمطيهوش، وسيبي مساحة فاضية حواليه قد ارتفاع حرف الـ M على الأقل.</li></ul></div>
+      <div class="logo-stage" style="background:#fff"><img src="assets/athar-logo.png" alt="athar" style="width:150px"></div>
+      <div class="logo-stage" style="background:var(--athar-red)"><div style="background:#fff;border-radius:12px;padding:10px 12px"><img src="assets/brand-mark.png" alt="MK" style="width:110px;display:block"></div></div>
+      <div class="card" style="grid-column:1/-1"><h3>استخدام اللوجو</h3><ul style="margin:0;padding-inline-start:18px;color:var(--ink2)"><li>الهيدر: لوجو أثر على اليمين، والعنوان في النص، واللوجو بتاعك على الشمال، وتحتهم خط أحمر رفيع.</li><li>على خلفية حمرا أو صورة: حطي اللوجو على بطاقة بيضا.</li><li>ماتغيريش ألوان اللوجوهات، وماتمطيهاش، وسيبي مساحة فاضية حواليها.</li></ul></div>
     </div>
   </div>
   <h2>الألوان الأساسية</h2><div class="grid g4">${BRAND.core.map(sw).join('')}</div>
@@ -654,24 +654,24 @@ function viewBrand() {
   <h2>الألوان المحايدة للواجهة</h2><div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))">${BRAND.neutral.map(sw).join('')}</div>
   <h2>ألوان الحالات (مستقلة عن الهوية)</h2><div class="grid g4">${BRAND.semantic.map(sw).join('')}</div>
   <h2>توزيع الألوان</h2>
-  <div class="card"><div class="dist"><i style="width:60%;background:#F7F9FC;border-right:1px solid var(--line)"></i><i style="width:20%;background:#071B5E"></i><i style="width:10%;background:#0878D1"></i><i style="width:3.5%;background:#8B27C7"></i><i style="width:2.5%;background:#D91C9A"></i><i style="width:2%;background:#FFB000"></i><i style="width:2%;background:#16B8C4"></i></div>
-  <div class="row small muted" style="margin-top:8px;gap:18px"><span>60% Neutral</span><span>20% Navy</span><span>10% Blue</span><span>10% Accents</span></div>
+  <div class="card"><div class="dist"><i style="width:65%;background:#FFFFFF;border-right:1px solid var(--line)"></i><i style="width:15%;background:#F9F1F1"></i><i style="width:15%;background:#A8383A"></i><i style="width:4%;background:#7E2629"></i><i style="width:1%;background:#FDE725"></i></div>
+  <div class="row small muted" style="margin-top:8px;gap:18px"><span>65% أبيض</span><span>15% وردي فاتح</span><span>15% أحمر أثر</span><span>5% أحمر غامق وأصفر</span></div>
   <table class="tbl" style="margin-top:12px"><tbody>
-  <tr><td>الأزرار الرئيسية</td><td><span class="btn sm">Electric Blue</span> → Navy عند المرور</td></tr>
-  <tr><td>مؤشرات الإنجاز</td><td><div class="bar" style="width:220px"><i style="width:72%"></i></div> Turquoise · <span class="dot-brand"></span> Golden Energy للتمييز</td></tr>
-  <tr><td>العناصر المميزة</td><td><span class="pill" style="background:var(--feature-soft);color:var(--feature)">KR 1.1</span> Purple · Magenta في الـ gradient بس</td></tr>
-  <tr><td>الجداول والتقارير</td><td>خلفيات محايدة + عناوين Navy</td></tr>
+  <tr><td>الأزرار الرئيسية</td><td><span class="btn sm">Athar Red</span> → Deep Red عند المرور · أطراف مدورة</td></tr>
+  <tr><td>مؤشرات الإنجاز</td><td><div class="bar" style="width:220px"><i style="width:72%"></i></div> أحمر · <span class="dot-brand"></span> أصفر للتمييز بس</td></tr>
+  <tr><td>العناصر المميزة</td><td><span class="pill" style="background:#fff;border:1.2px solid var(--athar-red);color:var(--athar-red)">KR 1.1</span> إطار أحمر مدوّر (زي «المهام» في الورقة)</td></tr>
+  <tr><td>الجداول والتقارير</td><td>رأس الجدول أحمر وخط أبيض + حدود وردي فاتح</td></tr>
   <tr><td>نجاح / تحذير / خطأ</td><td><span class="pill good">Done</span> <span class="pill warn">Pending</span> <span class="pill bad">Overdue</span></td></tr>
   </tbody></table></div>
   <h2>الخطوط</h2>
   <div class="grid g3">
     <div class="card"><div class="small muted">Brand Font</div><div style="font-family:var(--font-brand);font-weight:800;font-size:40px;line-height:1.1;color:var(--brand-navy)">Aa</div><b style="font-family:var(--font-brand)">Manrope</b><div class="small muted">الاسم والعناوين · 600 / 700 / 800</div></div>
-    <div class="card"><div class="small muted">UI Font</div><div style="font-family:'Inter';font-weight:700;font-size:40px;line-height:1.1;color:var(--brand-blue)">Aa</div><b style="font-family:'Inter'">Inter</b><div class="small muted">الواجهة والبيانات والأرقام · 400 / 500 / 600 / 700</div></div>
+    <div class="card"><div class="small muted">UI Font</div><div style="font-family:'Inter';font-weight:700;font-size:40px;line-height:1.1;color:var(--athar-red)">Aa</div><b style="font-family:'Inter'">Inter</b><div class="small muted">الواجهة والبيانات والأرقام · 400 / 500 / 600 / 700</div></div>
     <div class="card"><div class="small muted">Arabic</div><div style="font-family:'Noto Sans Arabic';font-weight:700;font-size:40px;line-height:1.1;color:var(--brand-purple)">عـ</div><b>Noto Sans Arabic</b><div class="small muted">كل النص العربي في السيستم</div></div>
   </div>
   <div class="card" style="margin-top:14px">${BRAND.scale.map(([n, px, w, f]) => `<div class="type-row"><div class="small muted ltr">${n} · ${px}px / ${w}</div><div style="font-family:var(--font-${f});font-size:${px}px;font-weight:${w};line-height:1.3;${n === 'KPI Numbers' ? 'font-variant-numeric:tabular-nums;color:var(--brand-navy)' : ''}">${n === 'KPI Numbers' ? '86.4%' : n === 'Body Text' || n === 'Table Text' ? 'جودة البرنامج — Program Quality' : n === 'Labels' ? 'COMPLETION RATE · نسبة الإنجاز' : n === 'Main Dashboard Title' ? 'Quality Dashboard' : n}</div></div>`).join('')}</div>
   <h2>للمطور (CSS Tokens)</h2><pre class="msg ltr" style="display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">${esc(css)}</pre>
-  <div class="row"><button class="btn sm" data-copy-brand>نسخ الـ Tokens</button><a class="btn ghost sm" href="assets/brand-logo.png" download>تحميل اللوجو PNG</a><a class="btn ghost sm" href="assets/brand-icon-512.png" download>تحميل الأيقونة</a></div>`;
+  <div class="row"><button class="btn sm" data-copy-brand>نسخ الـ Tokens</button><a class="btn ghost sm" href="assets/brand-logo.png" download>تحميل لوجو MK</a><a class="btn ghost sm" href="assets/athar-logo.png" download>تحميل لوجو أثر</a><a class="btn ghost sm" href="assets/brand-icon-512.png" download>تحميل الأيقونة</a></div>`;
 }
 
 /* ---------- settings ---------- */

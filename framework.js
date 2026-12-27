@@ -8,70 +8,70 @@ window.PQ_FRAMEWORK = {
 "name": "تأسيس النظام",
 "short": "تأسيس",
 "goal": "تبني الأساس مرة واحدة: ملفات، قرارات، إيقاع.",
-"color": "#64748B"
+"color": "#7A7A7A"
 },
 {
 "id": 1,
 "name": "تجهيز المعايير والأدوات",
 "short": "تجهيز",
 "goal": "كل حاجة هتقيسي بيها متفق عليها قبل الراوند.",
-"color": "#0878D1"
+"color": "#A8383A"
 },
 {
 "id": 2,
 "name": "جاهزية المحتوى",
 "short": "محتوى",
 "goal": "كل محتوى هيتقدم قابل للقياس ومتراجع.",
-"color": "#8B27C7"
+"color": "#7E2629"
 },
 {
 "id": 3,
 "name": "خطة الراوند",
 "short": "خطة",
 "goal": "تعرفي الـ denominators وتضمني التغطية.",
-"color": "#0E9AA6"
+"color": "#C4585B"
 },
 {
 "id": 4,
 "name": "الملاحظة والـ feedback",
 "short": "Observation",
 "goal": "دليل جودة لكل جلسة مختارة، وfeedback بيغير حاجة.",
-"color": "#071B5E"
+"color": "#A8383A"
 },
 {
 "id": 5,
 "name": "قياس التعلم والآراء",
 "short": "قياس",
 "goal": "تفرقي بين اتبسطوا / اتعلموا / طبقوا.",
-"color": "#C98500"
+"color": "#7E2629"
 },
 {
 "id": 6,
 "name": "المشاكل والـ actions",
 "short": "Actions",
 "goal": "كل مشكلة حقيقية تتحل وتتقفل بدليل.",
-"color": "#D91C9A"
+"color": "#C4585B"
 },
 {
 "id": 7,
 "name": "التحليل والتوصيات",
 "short": "تحليل",
 "goal": "تحولي البيانات لقرارات.",
-"color": "#4A3FD0"
+"color": "#A8383A"
 },
 {
 "id": 8,
 "name": "تطوير المحتوى والتحقق",
 "short": "تطوير",
 "goal": "التوصية المعتمدة تتنفذ ونثبت إنها فرقت.",
-"color": "#A61FB0"
+"color": "#7E2629"
 },
 {
 "id": 9,
 "name": "مراجعة الراوند",
 "short": "Review",
 "goal": "مستند واحد يثبت شغل الراوند ويبدأ اللي بعده.",
-"color": "#0B4C8C"
+"color": "#C4585B"
 }
 ],
 "phases": [
@@ -425,7 +425,7 @@ window.PQ_FRAMEWORK = {
 "pre": "Cycle Review template معتمد.",
 "during": "تجميع البيانات أسبوعيًا (عشان الـ review مايتعملش من الصفر).",
 "post": "Cycle Review خلال أسبوعين من نهاية الـ cycle.",
-"tools": "Cycle Review template؛ 00_Dashboard.",
+"tools": "Cycle Review template؛ الـ KRs في السيستم.",
 "evidence": "Review document + evidence links.",
 "formula": "[Proposal] reviews اتعملت ÷ major cycles خلصت.",
 "freq": "آخر كل cycle",
@@ -1646,7 +1646,7 @@ window.PQ_FRAMEWORK = {
 "title": "Maintain a Corrective Action Tracker",
 "ws": 1,
 "phase": "A",
-"why": "هو نفسه تاب 09 — مش ملف جديد",
+"why": "هي نفسها صفحة المشاكل والـ Actions — مش ملف جديد",
 "how": "اتأكدي إن التاب جاهز والقوائم شغالة",
 "tool": "المشاكل والـ Actions",
 "modules": [

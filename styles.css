@@ -227,3 +227,80 @@ pre.msg{unicode-bidi:plaintext;text-align:start;white-space:pre-wrap;background:
 .dist i{display:block;height:100%}
 .logo-stage{border-radius:14px;padding:24px;display:grid;place-items:center;border:1px solid var(--line)}
 .logo-stage img{max-width:100%;height:auto}
+
+/* =========================================================
+   Athar identity (من ورقة «خطتك لحد الجلسة الجاية»)
+   أحمر أثر + أبيض + وردي فاتح · أصفر أثر للتمييز بس
+   ========================================================= */
+:root{
+  --athar-red:#A8383A; --athar-red-dark:#7E2629; --athar-tint:#F9F1F1; --athar-line:#E6CFD0; --athar-yellow:#FDE725; --athar-ink:#1F1F1F;
+  --brand-navy:var(--athar-red-dark); --brand-blue:var(--athar-red); --brand-purple:var(--athar-red-dark); --brand-magenta:var(--athar-red);
+  --brand-gold:var(--athar-yellow); --brand-turquoise:var(--athar-red); --brand-gradient:linear-gradient(90deg,var(--athar-red),var(--athar-red));
+  --bg-main:#FBF8F8; --text-primary:var(--athar-ink); --text-secondary:#7A7A7A; --border-color:var(--athar-line);
+  --bg:#FBF8F8; --panel:#fff; --ink:#1F1F1F; --ink2:#4A4A4A; --ink3:#7A7A7A; --line:var(--athar-line); --line2:#F4E9E9; --head:var(--athar-red);
+  --navy:var(--athar-red-dark); --navy2:var(--athar-red); --accent:var(--athar-red); --accent-soft:var(--athar-tint);
+  --feature:var(--athar-red-dark); --feature-soft:var(--athar-tint); --kpi:var(--athar-red); --gold:var(--athar-yellow);
+  --side:#fff; --side-ink:#4A4A4A; --side-active:var(--athar-red);
+  --r:14px; --shadow:0 1px 2px rgba(126,38,41,.05),0 2px 8px rgba(126,38,41,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#171112; --panel:#221819; --ink:#F3EAEA; --ink2:#D2C2C3; --ink3:#A08F90; --line:#3E2B2C; --line2:#2C2021; --head:#8E2F32;
+  --accent:#E0787B; --accent-soft:#3A2224; --feature:#E0787B; --feature-soft:#3A2224; --kpi:#E0787B;
+  --side:#1B1314; --side-ink:#D2C2C3; --side-active:#8E2F32;
+}
+.side{border-inline-end:1px solid var(--line)}
+.side::before{background:var(--athar-red);height:5px}
+.brand{background:#fff;box-shadow:none;border:1px solid var(--line);border-radius:16px;margin:14px 12px 8px;padding:12px}
+.brand-logos{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;direction:rtl}
+.brand-logos .ath{width:84px;height:auto} .brand-logos .mk{width:92px;height:auto}
+.brand-mark{display:none}
+.brand-t{color:var(--athar-red)} .brand-s{color:#4A4A4A}
+.brand-s::before,.brand-s::after{background:var(--athar-red)}
+.nav-h{color:var(--athar-red);opacity:.8;font-weight:700}
+.nav-a{color:var(--side-ink);border-radius:30px}
+.nav-a:hover{background:var(--athar-tint);color:var(--athar-red)}
+.nav-a.on{background:var(--athar-red);color:#fff;box-shadow:none}
+.badge{background:var(--athar-tint);color:var(--athar-red)} .nav-a.on .badge{background:rgba(255,255,255,.25);color:#fff}
+.badge.bad{background:var(--athar-red);color:#fff} .nav-a.on .badge.bad{background:#fff;color:var(--athar-red)}
+.side-foot{opacity:1;color:#7A7A7A;border-top:1px solid var(--line)}
+:root[data-theme="dark"] .brand{background:#fff}
+.top{border-bottom:1.5px solid var(--athar-red)}
+.crumbs{color:var(--athar-red)}
+h1,h2,h3,.brand-font{color:var(--athar-red)}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3{color:#F0A3A5}
+.hero{background:var(--athar-red);border-radius:18px}
+.hero::after{display:none}
+.hero .sub{color:#FBE3E3}
+.hero .pill{background:#fff;color:var(--athar-red)}
+.btn{background:var(--athar-red);border-color:var(--athar-red);border-radius:30px}
+.btn:hover{background:var(--athar-red-dark);border-color:var(--athar-red-dark)}
+.btn.ghost{background:#fff;color:var(--athar-red);border-color:var(--athar-red)} .btn.ghost:hover{background:var(--athar-tint)}
+.btn.plain{border-radius:30px}
+.icon-btn{border-radius:30px;border-color:var(--athar-line)}
+.card{border-radius:16px}
+.stat::before{background:var(--athar-red)}
+.stat .v{color:var(--athar-red-dark)}
+.tbl-wrap{border-radius:14px}
+.tbl th{background:var(--athar-red);color:#fff;border-bottom:none}
+.tbl tr.click:hover td{background:var(--athar-tint)}
+.pill{border-radius:30px}
+.pill.info{background:var(--athar-tint);color:var(--athar-red)}
+input[type=text],input[type=search],input[type=date],input[type=number],input[type=url],select{border-radius:30px;border-color:var(--athar-line);padding:7px 14px}
+textarea{border-radius:14px;border-color:var(--athar-line)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--athar-tint);border-color:var(--athar-red)}
+.scale button{border-radius:50%;border-color:var(--athar-red);color:var(--athar-red)} .scale button.on{background:var(--athar-red);color:#fff}
+.seg{border-radius:30px;border-color:var(--athar-line)} .seg button.on{background:var(--athar-red)}
+.tabs a.on{color:var(--athar-red);border-color:var(--athar-red)}
+.matrix .mh{background:var(--athar-tint);color:var(--athar-red)} .matrix .mh.now{background:var(--athar-red);color:#fff}
+.chain .node{border-radius:14px} .chain .node b{color:var(--athar-red)}
+.help{border-inline-start:4px solid var(--athar-red)}
+.help summary{color:var(--athar-red)}
+.box{background:var(--athar-tint);border-color:var(--athar-red)}
+.kr .kid{background:#fff;border:1.2px solid var(--athar-red);color:var(--athar-red);border-radius:30px}
+.day .dn{background:var(--athar-red);color:#fff;border-radius:50%}
+.toast{background:var(--athar-red-dark)}
+.chip:hover{border-color:var(--athar-red);color:var(--athar-red)}
+.lib-nav a.on{background:var(--athar-red);color:#fff;border-radius:30px}
+.dot-brand{background:var(--athar-yellow)}
+.logo-stage{border-radius:16px}
+:root[data-theme="dark"] .btn.ghost,:root[data-theme="dark"] .btn.plain{background:transparent;color:#F0A3A5;border-color:#8E2F32}
