@@ -1,7 +1,7 @@
 /* PQ System framework — public. No personal or program data in this file. */
 window.PQ_FRAMEWORK = {
 "version": "2.0",
-"builtOn": "2026-12-27",
+"builtOn": "2026-12-29",
 "workstreams": [
 {
 "id": 0,
@@ -720,6 +720,24 @@ window.PQ_FRAMEWORK = {
 "defaultStatus": "Not started"
 },
 {
+"id": "S09",
+"group": "Setup",
+"kr": "—",
+"title": "حدّثي PQ System وخدي Backup كل أسبوع",
+"ws": 0,
+"phase": "X",
+"why": "السيستم هو مكان شغلك الأساسي؛ لو البيانات ضاعت أو السيستم قدم، الأرقام تقع",
+"how": "كل خميس: الإعدادات ← Backup واحفظيه في فولدر Restricted. أي تعديل في السيستم يترفع على GitHub (Claude بيرفعه).",
+"tool": "الإعدادات والـ Backup",
+"modules": [
+"settings"
+],
+"output": "Backup أسبوعي + سيستم محدّث",
+"defaultStatus": "Not started",
+"src": "list",
+"ongoing": true
+},
+{
 "id": "T01",
 "group": "Official",
 "kr": "1.1",
@@ -733,7 +751,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Standards v1.0 معتمدة",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T02",
@@ -765,7 +784,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Rubric كامل",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T04",
@@ -960,7 +980,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Checklist معتمدة",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T16",
@@ -1090,7 +1111,8 @@ window.PQ_FRAMEWORK = {
 "learning"
 ],
 "output": "Baseline محسوب",
-"defaultStatus": "Recurring – active"
+"defaultStatus": "Recurring – active",
+"pri": 1
 },
 {
 "id": "T24",
@@ -1155,7 +1177,9 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Review record",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1,
+"ongoing": true
 },
 {
 "id": "T28",
@@ -1171,7 +1195,9 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Measurable = 1",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1,
+"ongoing": true
 },
 {
 "id": "T29",
@@ -1187,7 +1213,8 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Returned + REC",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T30",
@@ -1251,7 +1278,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Standards معتمدة",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T34",
@@ -1765,7 +1793,9 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Review",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1,
+"ongoing": true
 },
 {
 "id": "T66",
@@ -1781,7 +1811,9 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Results",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1,
+"ongoing": true
 },
 {
 "id": "T67",
@@ -1797,7 +1829,8 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Comments",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "T68",
@@ -1957,7 +1990,8 @@ window.PQ_FRAMEWORK = {
 "recs"
 ],
 "output": "قائمة أولويات",
-"defaultStatus": "Recurring – active"
+"defaultStatus": "Recurring – active",
+"pri": 1
 },
 {
 "id": "ID2",
@@ -1973,7 +2007,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Draft v0.x",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "ID3",
@@ -1989,7 +2024,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Assessment جديد",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "ID4",
@@ -2005,7 +2041,8 @@ window.PQ_FRAMEWORK = {
 "library"
 ],
 "output": "Approved",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
 },
 {
 "id": "ID5",
@@ -2021,7 +2058,191 @@ window.PQ_FRAMEWORK = {
 "reviews"
 ],
 "output": "Version log",
-"defaultStatus": "Not started"
+"defaultStatus": "Not started",
+"pri": 1
+},
+{
+"id": "N01",
+"group": "Marwa list",
+"kr": "1.1",
+"title": "حددي الـ Baseline للجودة: نقطة البداية لكل KR من بيانات الراوند الحالي",
+"ws": 7,
+"phase": "A",
+"why": "من غير baseline مش هتعرفي تقولي «اتحسن» ولا لأ (M2، M16)",
+"how": "من بيانات Round 8 والراوند الجاي: Training Quality، Compliance، Mentoring، Feedback، Pre/Post. سجلي القيمة وn والتاريخ لكل KR في كارت الـ KR.",
+"tool": "الـ KRs + المراجعة الأسبوعية",
+"modules": [
+"krs"
+],
+"output": "جدول Baseline لكل KR (القيمة + n + التاريخ)",
+"defaultStatus": "Not started",
+"src": "list",
+"pri": 1
+},
+{
+"id": "N02",
+"group": "Marwa list",
+"kr": "4.2",
+"title": "التقارير الدورية: Weekly Update كل خميس، وMonthly Report أول كل شهر",
+"ws": 7,
+"phase": "D",
+"why": "المدير يشوف الشغل والأرقام بانتظام، ومن غير التقارير الشغل مش ظاهر",
+"how": "Weekly: المراجعة الأسبوعية ← «ولّدي الـ Weekly Update». Monthly: قسم 12 في المكتبة، بالأرقام وجنب كل رقم n.",
+"tool": "المراجعة الأسبوعية + المكتبة قسم 12",
+"modules": [
+"weekly",
+"library"
+],
+"output": "Weekly Update + Monthly Report",
+"defaultStatus": "Not started",
+"src": "list",
+"ongoing": true
+},
+{
+"id": "N03",
+"group": "Marwa list",
+"kr": "4.2",
+"title": "اعملي جلسة Lessons Learned مع الفريق بعد كل module وآخر كل راوند",
+"ws": 9,
+"phase": "E",
+"why": "عشان الدروس المستفادة تتحول لقرارات قبل ما تتنسي، مش تفضل كلام",
+"how": "30–45 دقيقة: إيه اللي نجح؟ إيه اللي مانجحش؟ ليه؟ هنغير إيه؟ سجلي النتيجة كـ Observation بنوع Learning Session، والتوصيات في التوصيات.",
+"tool": "الـ Observations + التوصيات + قسم 11",
+"modules": [
+"observations",
+"recs"
+],
+"output": "ملخص Lessons Learned + RECs",
+"defaultStatus": "Not started",
+"src": "list"
+},
+{
+"id": "N04",
+"group": "Marwa list",
+"kr": "4.1",
+"title": "فعّلي فورم Company Feedback: راجعي أسئلتها، شغليها في كل touchpoint، وحللي الردود",
+"ws": 5,
+"phase": "C",
+"why": "رأي الشركات/المشاريع في البرنامج جزء رسمي من KR 4.1، والفورم موجودة ومش مستخدمة",
+"how": "راجعي الأسئلة على قسم 7أ (قصيرة، سؤال لكل فكرة). QR + ورق. سجلي Attended وResponses و# satisfied في الـ Feedback، وحللي التعليقات شهريًا.",
+"tool": "فورم Company Feedback + الـ Feedback",
+"modules": [
+"feedback",
+"tools"
+],
+"output": "فورم معتمدة + نتايج كل touchpoint",
+"defaultStatus": "Not started",
+"src": "list",
+"pri": 1
+},
+{
+"id": "N05",
+"group": "Marwa list",
+"kr": "2.3",
+"title": "حددي معايير المحتوى للسنة ولكل مرحلة مشروع (إيه اللي لازم يبقى في أي محتوى)",
+"ws": 1,
+"phase": "A",
+"why": "المعايير الثابتة بتخلي المراجعة عادلة وبتوحد شكل المحتوى طول السنة",
+"how": "ابدئي من C1–C9، وضيفي اللي يخص كل مرحلة مشروع (فكرة / ناشئ / نمو). اعتمديها مع الـ PDL واستخدميها في كل مراجعة.",
+"tool": "مراجعات المحتوى + المكتبة قسم 8 + F4",
+"modules": [
+"reviews",
+"library"
+],
+"output": "Content Standards للسنة (معتمدة)",
+"defaultStatus": "Not started",
+"src": "list",
+"pri": 1
+},
+{
+"id": "N06",
+"group": "Marwa list",
+"kr": "2.4",
+"title": "قيّمي مخرجات المشاركين (Learner Artefacts) كمقياس للتطبيق جوه التدريب",
+"ws": 5,
+"phase": "C",
+"why": "المخرج اللي المشارك عمله بإيده (sheet، سعر، خطة) دليل أقوى من الاستبيان على إنه اتعلم وطبق",
+"how": "لكل نشاط تطبيقي: rubric بسيط (مكتمل / صح / مطبق على مشروعه). اختاري عينة مخرجات، قيّميها، وصوري أمثلة للأدلة.",
+"tool": "التعلم (Pre/Post) + متابعة التطبيق",
+"modules": [
+"followups",
+"interventions"
+],
+"output": "تقييم عينة مخرجات + أمثلة دليل",
+"defaultStatus": "Not started",
+"src": "list"
+},
+{
+"id": "N07",
+"group": "Marwa list",
+"kr": "1.1",
+"title": "Onboarding للـ trainer الجديد + سجل Debrief بعد كل جلسة",
+"ws": 4,
+"phase": "B",
+"why": "الـ trainer اللي يعرف المعايير من الأول أداؤه أحسن، والـ debrief المكتوب بيثبت إن الـ feedback اتدى",
+"how": "قبل أول جلسة: ابعتي المعايير والـ rubric وطريقة الـ observation. بعد كل جلسة: debrief قصير واكتبي ملخصه في خانة «ملخص الـ Debrief» في الـ Observation.",
+"tool": "الـ Observations + قسم 1 + F5",
+"modules": [
+"observations"
+],
+"output": "Onboarding اتعمل + سجل Debrief لكل جلسة",
+"defaultStatus": "Not started",
+"src": "list"
+},
+{
+"id": "ID6",
+"group": "ID role",
+"kr": "4.1",
+"title": "طوري رحلة المشروع (Participant Journey): المراحل، والتدريب، والـ mentoring، ونقط الـ feedback",
+"ws": 8,
+"phase": "X",
+"why": "الرحلة الواضحة بتخلي كل محتوى وكل قياس في مكانه، ومش بيحصل تكرار أو فجوات",
+"how": "ارسمي الرحلة من القبول للتخرج: كل مرحلة فيها إيه (تدريب / mentoring / تقييم / feedback). راجعيها كل راوند بناءً على الدليل، واعتمدي التعديلات مع الـ PDL.",
+"tool": "الفلو + قسم 7 + الـ PDL",
+"modules": [
+"flow"
+],
+"output": "خريطة رحلة المشروع (version محدثة كل راوند)",
+"defaultStatus": "Not started",
+"src": "list",
+"ongoing": true
+},
+{
+"id": "ID7",
+"group": "ID role",
+"kr": "3.1",
+"title": "طوري أدوات المشاريع في الـ Mentoring System (templates للـ mentor والمشروع)",
+"ws": 8,
+"phase": "A",
+"why": "الـ mentoring من غير أدوات موحدة بيبقى كلام عام، وصعب يتقاس",
+"how": "ابدئي بـ: تقرير جلسة الـ mentor (GROW — M17)، خطة action points، ومتابعة الجلسة اللي فاتت. جربيها مع 2 mentors واعتمديها.",
+"tool": "قسم 2 + F2 + الـ PDL",
+"modules": [
+"library",
+"tools"
+],
+"output": "Mentoring toolkit v1.0",
+"defaultStatus": "Not started",
+"src": "list"
+},
+{
+"id": "ID8",
+"group": "ID role",
+"kr": "2.3",
+"title": "اعملي بنك أنشطة للتدريب: نشاط تطبيقي لكل هدف في كل module",
+"ws": 8,
+"phase": "A",
+"why": "الأنشطة أثناء التدريب هي اللي بتحول الشرح لتعلم (C5 وC7)، وده أكتر حاجة ضعفت في الـ observations",
+"how": "لكل هدف: نشاط على مشروع المشارك + الوقت + المخرج + سؤال فهم (M5، M6، F7). ابدئي بالـ modules اللي درجتها أضعف.",
+"tool": "قسم 10 + F7 + مراجعات المحتوى",
+"modules": [
+"library",
+"reviews"
+],
+"output": "بنك أنشطة لكل module",
+"defaultStatus": "Not started",
+"src": "list",
+"pri": 1
 }
 ],
 "decisions": [

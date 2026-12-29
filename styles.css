@@ -307,3 +307,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--athar-tint);bord
 
 .crit .cnote{grid-column:1/-1;min-height:46px;font-size:13px;border-radius:12px;background:var(--athar-tint,#F9F1F1);border:1px dashed var(--line)}
 .crit .cnote:focus{background:var(--panel)}
+
+.pill.pri{background:#FFF6BF;color:#6B5200;font-size:11px}
+.pill.new{background:var(--athar-tint);color:var(--athar-red);font-size:11px}
